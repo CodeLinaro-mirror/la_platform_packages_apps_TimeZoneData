@@ -14,42 +14,4 @@
 
 LOCAL_PATH:= $(call my-dir)
 
-TIME_ZONE_DATA_APP_DIR := $(LOCAL_PATH)/..
-
-# Test 1
-include $(CLEAR_VARS)
-LOCAL_MODULE_TAGS := optional
-LOCAL_PACKAGE_NAME := DemoTimeZoneDataApp_test1
-LOCAL_FULL_MANIFEST_FILE := $(TIME_ZONE_DATA_APP_DIR)/manifests/install/AndroidManifest.xml
-LOCAL_RESOURCE_DIR := $(TIME_ZONE_DATA_APP_DIR)/res
-LOCAL_ASSET_DIR := $(LOCAL_PATH)/test1/distro
-LOCAL_AAPT_FLAGS := --version-code 30 --version-name test1
-# Needed to ensure the .apk can be installed. Without it the .apk is missing a .dex.
-LOCAL_DEX_PREOPT := false
-LOCAL_STATIC_JAVA_LIBRARIES := time_zone_distro_provider
-include $(BUILD_PACKAGE)
-
-# Test 2
-include $(CLEAR_VARS)
-LOCAL_MODULE_TAGS := optional
-LOCAL_PACKAGE_NAME := DemoTimeZoneDataApp_test2
-LOCAL_FULL_MANIFEST_FILE := $(TIME_ZONE_DATA_APP_DIR)/manifests/install/AndroidManifest.xml
-LOCAL_RESOURCE_DIR := $(TIME_ZONE_DATA_APP_DIR)/res
-LOCAL_ASSET_DIR := $(LOCAL_PATH)/test2/distro
-LOCAL_AAPT_FLAGS := --version-code 40 --version-name test2
-# Needed to ensure the .apk can be installed. Without it the .apk is missing a .dex.
-LOCAL_DEX_PREOPT := false
-LOCAL_STATIC_JAVA_LIBRARIES := time_zone_distro_provider
-include $(BUILD_PACKAGE)
-
-# Test 3
-include $(CLEAR_VARS)
-LOCAL_MODULE_TAGS := optional
-LOCAL_PACKAGE_NAME := DemoTimeZoneDataApp_test3
-LOCAL_FULL_MANIFEST_FILE := $(TIME_ZONE_DATA_APP_DIR)/manifests/uninstall/AndroidManifest.xml
-LOCAL_RESOURCE_DIR := $(TIME_ZONE_DATA_APP_DIR)/res
-LOCAL_AAPT_FLAGS := --version-code 50 --version-name test3
-# Needed to ensure the .apk can be installed. Without it the .apk is missing a .dex.
-LOCAL_DEX_PREOPT := false
-LOCAL_STATIC_JAVA_LIBRARIES := time_zone_distro_provider
-include $(BUILD_PACKAGE)
+include $(call all-makefiles-under,$(LOCAL_PATH))
