@@ -23,8 +23,4 @@
 #
 
 OEM_APP_PATH := $(LOCAL_PATH)/..
-
-# OEM-INSTRUCTION: Change this to the appropriate test suite(s).
-LOCAL_COMPATIBILITY_SUITE := xts
-
 include $(OEM_APP_PATH)/build_oem_data_app.mk
